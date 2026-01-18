@@ -58,7 +58,7 @@ A modern, full-stack book e-commerce platform built with Next.js 15, TypeScript,
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Sahidulislam05/Book-Store
 cd book-store
 ```
 
