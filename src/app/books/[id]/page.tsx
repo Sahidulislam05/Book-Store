@@ -55,20 +55,20 @@ export default function BookDetailsPage({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div className="relative h-96 md:h-[600px]">
           <Image
-            src={book.image}
-            alt={book.title}
+            src={book?.image}
+            alt={book?.title}
             fill
             className="object-cover rounded-lg"
           />
         </div>
 
         <div>
-          <h1 className="text-4xl font-bold mb-4">{book.title}</h1>
-          <p className="text-xl text-gray-600 mb-6">by {book.author}</p>
+          <h1 className="text-4xl font-bold mb-4">{book?.title}</h1>
+          <p className="text-xl text-gray-600 mb-6">by {book?.author}</p>
 
           <div className="mb-6">
             <span className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-              {book.category}
+              {book?.category}
             </span>
           </div>
 

@@ -5,12 +5,13 @@ import BookModel from "@/models/Book";
 // GET single book
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   try {
     await connectDB();
+    const { id } = await params;
 
-    const book = await BookModel.findById(params.id);
+    const book = await BookModel.findById(id);
 
     if (!book) {
       return NextResponse.json(
@@ -18,7 +19,7 @@ export async function GET(
           success: false,
           error: "Book not found",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -32,7 +33,7 @@ export async function GET(
         success: false,
         error: error.message,
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
