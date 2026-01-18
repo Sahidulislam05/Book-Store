@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+      <section className="bg-linear-to-r from-blue-600 to-purple-600 text-white py-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-6">Welcome to BookStore</h1>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
@@ -38,7 +38,7 @@ export default function HomePage() {
                     Explore {category.toLowerCase()} books
                   </p>
                 </div>
-              )
+              ),
             )}
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-4 py-2 rounded text-gray-900"
+              className="flex-1 px-4 py-2 rounded border"
             />
             <Button variant="secondary">Subscribe</Button>
           </div>

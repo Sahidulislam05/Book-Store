@@ -7,6 +7,7 @@ const UserSchema = new Schema<UserDocument>(
   {
     name: {
       type: String,
+      default: "User",
       required: [true, "Please provide a name"],
     },
     email: {
@@ -25,7 +26,7 @@ const UserSchema = new Schema<UserDocument>(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 const UserModel: Model<UserDocument> =

@@ -12,11 +12,14 @@ export interface Book {
 }
 
 export interface User {
-  _id: string;
+  _id?: string;
   name: string;
   email: string;
   password?: string;
   image?: string;
+  authProviderId?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface BookFormData {

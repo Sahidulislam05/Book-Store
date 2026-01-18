@@ -4,13 +4,16 @@ import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import connectDB from "@/lib/mongodb";
 import UserModel from "@/models/User";
+import { User } from "@/types";
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
   providers: [
+    // Google Sign-In
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
+    // Email + Password
     Credentials({
       credentials: {
         email: {},
@@ -45,43 +48,66 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
           email: user.email,
           name: user.name,
           image: user.image,
-        };
+        } as User;
       },
     }),
   ],
+
   session: { strategy: "jwt" },
+
   callbacks: {
+    // Google Sign-In or Credentials signIn
     async signIn({ user, account }) {
+      // Only handle Google sign-in
       if (account?.provider === "google") {
         try {
-          const { name, email, image } = user;
           await connectDB();
 
-          const existingUser = await UserModel.findOne({ email });
+          if (!user.email) {
+            throw new Error("Google account has no email");
+          }
+
+          const existingUser = await UserModel.findOne({ email: user.email });
 
           if (!existingUser) {
             await UserModel.create({
-              name,
-              email,
-              image,
+              name: user.name ?? "User",
+              email: user.email,
+              image: user.image ?? "",
               authProviderId: user.id,
             });
           }
+
           return true;
         } catch (error) {
-          console.log("Error saving user to DB", error);
+          console.error("Error saving user to DB:", error);
           return false;
         }
       }
+
       return true;
     },
 
+    // JWT callback
     async jwt({ token, user }) {
       if (user) {
+        token.id = (user as User)._id ?? (user as any).id;
       }
       return token;
     },
+
+    // Session callback
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id as string;
+      }
+      return session;
+    },
   },
-  pages: { signIn: "/login" },
+
+  pages: {
+    signIn: "/login",
+  },
+
   secret: process.env.AUTH_SECRET,
 });
